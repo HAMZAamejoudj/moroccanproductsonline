@@ -1,0 +1,215 @@
+import { editorialGuides } from "./editorial-guides";
+import type { Locale } from "@/lib/site";
+export interface GuideSection {
+  heading: string;
+  body: string[];
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
+}
+
+export interface Guide {
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  readTime: string;
+  publishedAt: string;
+  updatedAt: string;
+  author: string;
+  image: string;
+  summary: string;
+  keyTakeaways: string[];
+  sections: GuideSection[];
+  relatedProductSlugs: string[];
+}
+
+const ORIGINAL_GUIDES: Guide[] = [
+  {
+    slug: "how-to-verify-pure-bulk-argan-oil-coa-sterols",
+    title: "How to Verify 100% Pure Bulk Argan Oil: COA Parameters, Sterol Markers & Adulteration Tests",
+    subtitle:
+      "A technical procurement checklist for cosmetic chemists and B2B importers evaluating Moroccan Argania spinosa suppliers.",
+    category: "Quality & Chemistry",
+    readTime: "7 min read",
+    publishedAt: "2026-03-12",
+    updatedAt: "2026-11-18",
+    author: "Moroccan Products Online Technical Desk",
+    image: "/assets/hero-argan.jpeg",
+    summary:
+      "Learn how to spot adulterated Argan oil using GC fatty-acid ratios, campesterol ceilings (<0.4%), schottenol/spinasterol fingerprints, and peroxide freshness thresholds before wiring a bulk deposit.",
+    keyTakeaways: [
+      "Genuine Argan oil has a unique sterol fingerprint dominated by Schottenol (44–49%) and Spinasterol (34–44%), with Campesterol strictly below 0.4%.",
+      "Elevated Campesterol (>0.5%) or elevated Linolenic acid (>0.3%) is the fastest analytical indicator of dilution with sunflower, soybean, or rapeseed oil.",
+      "Always request a lot-specific COA matching the drum batch number—never accept an undated generic spec sheet.",
+      "Fresh cold-pressed Argan oil should leave Morocco with a Peroxide Value below 10 meq O2/kg and Acid Value below 0.8 mg KOH/g.",
+    ],
+    sections: [
+      {
+        heading: "Why Visual and Scent Checks Are Not Enough in B2B Procurement",
+        body: [
+          "Cosmetic Argan oil commands a significantly higher market value than common vegetable carrier oils. Unfortunately, trading intermediaries sometimes blend 10% to 40% deodorized sunflower, soybean, or sweet almond oil into bulk drums—an adulteration that is virtually invisible to the naked eye.",
+          "Professional B2B buyers protect their formulations and regulatory compliance by verifying two laboratory chromatograms on every lot: the Fatty Acid Methyl Ester (FAME) profile under ISO 12966 and the Sterol Composition profile under ISO 12228.",
+        ],
+      },
+      {
+        heading: "Benchmark Specification Table for Authentic Cosmetic Argan Oil",
+        body: [
+          "Compare your supplier's Certificate of Analysis against the Moroccan normative standard (NM 08.5.090) and international cosmetic benchmarks below:",
+        ],
+        table: {
+          headers: ["Analytical Parameter", "Authentic Argan Oil Range", "Red Flag / Adulteration Signal"],
+          rows: [
+            ["Oleic Acid (C18:1)", "43.0% – 49.0%", "< 40% or > 52%"],
+            ["Linoleic Acid (C18:2)", "29.3% – 36.0%", "> 40% (sunflower/soybean dilution)"],
+            ["Alpha-Linolenic Acid (C18:3)", "≤ 0.3%", "> 0.5% (rapeseed or soybean oil)"],
+            ["Campesterol (% of total sterols)", "≤ 0.4%", "> 0.5% (strong proof of foreign oil)"],
+            ["Schottenol (% of total sterols)", "44.0% – 49.0%", "Significantly suppressed"],
+            ["Total Tocopherols", "600 – 900 mg/kg", "< 450 mg/kg (over-refined or aged)"],
+            ["Peroxide Value at Dispatch", "≤ 10.0 meq O2/kg", "> 15 meq O2/kg (oxidized stock)"],
+          ],
+        },
+      },
+      {
+        heading: "Virgin Unroasted vs. Deodorized Argan Oil: Which Grade Fits Your Formula?",
+        body: [
+          "Virgin cold-pressed cosmetic Argan oil is extracted from unroasted kernels below 40°C and mechanically filtered. It carries a subtle nutty-botanical aroma and maximum antioxidant tocopherols, making it ideal for single-ingredient 100% Argan facial oils and certified organic lines.",
+          "Steam-deodorized Argan oil undergoes gentle physical vacuum steam stripping without chemical solvents. It removes volatile odor compounds while preserving fatty acid ratios—preferred by formulators creating fragranced emulsions or high-clarity hair serums.",
+        ],
+      },
+    ],
+    relatedProductSlugs: ["organic-cosmetic-argan-oil-bulk"],
+  },
+  {
+    slug: "prickly-pear-seed-oil-bulk-pricing-yield-economics",
+    title: "Prickly Pear Seed Oil Economics: Why 1 Ton of Fruit Yields 1 Liter & How to Spot Macerated Imitations",
+    subtitle:
+      "Understanding genuine Opuntia ficus-indica seed oil extraction yields, pricing realities, and formulation positioning for luxury skincare brands.",
+    category: "Sourcing Economics",
+    readTime: "6 min read",
+    publishedAt: "2026-04-04",
+    updatedAt: "2026-11-20",
+    author: "Moroccan Products Online Sourcing Team",
+    image: "/assets/hero-argan-landscape.jpg",
+    summary:
+      "A transparent breakdown of Moroccan Prickly Pear Seed Oil harvest yields, why authentic bulk pricing reflects raw seed scarcity, and how prestige brands maximize ROI in 15 ml eye serums.",
+    keyTakeaways: [
+      "Approximately 900–1,000 kg of fresh Opuntia ficus-indica fruit is required to extract ~30 kg of dried seeds, yielding roughly 1 liter of cold-pressed oil.",
+      "True seed oil contains 58%–66% linoleic acid and ~1,000 mg/kg tocopherols—nearly 1.5x the Vitamin E of Argan oil.",
+      "Beware of 'Prickly Pear Oil' offered at Argan-like prices; these are almost always sunflower macerations of cactus flowers or fruit pulp.",
+    ],
+    sections: [
+      {
+        heading: "From Sidi Ifni Harvest to Cold-Press Extraction",
+        body: [
+          "In southern Morocco's Sidi Ifni and Ait Baamrane regions, prickly pear cacti thrive in arid coastal microclimates without synthetic irrigation. After late-summer harvest, the tiny black seeds—just 2 to 3 millimeters wide—are separated from the fruit pulp, washed, sun-dried, and mechanically cold-pressed at slow rotational speeds to keep temperatures under 38°C.",
+          "Because each seed holds only 5% to 7% oil by weight, pressing 1 liter takes hours of continuous mechanical extraction. That raw yield math defines the true floor price of authentic wholesale Prickly Pear Seed Oil.",
+        ],
+      },
+      {
+        heading: "Comparing Cold-Pressed Prickly Pear Seed Oil vs. Argan Oil",
+        body: [
+          "Many private-label brands pair both Moroccan lipids in a tiered skincare range. Here is how they compare technically:",
+        ],
+        table: {
+          headers: ["Attribute", "Prickly Pear Seed Oil", "Cosmetic Argan Oil"],
+          rows: [
+            ["INCI Name", "Opuntia Ficus-Indica Seed Oil", "Argania Spinosa Kernel Oil"],
+            ["Linoleic Acid (Omega-6)", "58% – 66%", "29% – 36%"],
+            ["Oleic Acid (Omega-9)", "18% – 24%", "43% – 49%"],
+            ["Vitamin E (Tocopherols)", "850 – 1,100 mg/kg", "600 – 900 mg/kg"],
+            ["Skin Feel & Absorption", "Ultra-dry, rapid penetration", "Silky, nourishing medium-dry"],
+            ["Ideal Retail Format", "15 ml eye serum / 30 ml luxury oil", "50 ml – 100 ml face, body & hair oil"],
+          ],
+        },
+      },
+    ],
+    relatedProductSlugs: ["organic-prickly-pear-seed-oil-bulk", "organic-cosmetic-argan-oil-bulk"],
+  },
+  {
+    slug: "importing-moroccan-cosmetic-ingredients-eu-us-documentation",
+    title: "Importing Moroccan Cosmetic Ingredients to the EU, UK & USA: HS Codes, EUR.1 & Regulatory Dossiers",
+    subtitle:
+      "Everything procurement managers need to clear customs smoothly and satisfy EU 1223/2009 and FDA MoCRA requirements.",
+    category: "Export & Compliance",
+    readTime: "8 min read",
+    publishedAt: "2026-05-19",
+    updatedAt: "2026-11-24",
+    author: "Moroccan Products Online Export Compliance Desk",
+    image: "/assets/feature-logistics.jpg",
+    summary:
+      "A practical reference covering HS tariff codes, EUR.1 preferential duty-free movement to the European Union, COA/MSDS requirements, and Incoterms (EXW, FOB, CIF, DAP) from Casablanca, Tangier Med, and Agadir.",
+    keyTakeaways: [
+      "Thanks to the EU–Morocco Association Agreement, qualifying Moroccan botanical exports accompanied by an EUR.1 Movement Certificate benefit from preferential 0% import duties into the EU.",
+      "Every international B2B shipment should travel with Commercial Invoice, Packing List, Certificate of Origin (or EUR.1), COA, and GHS-compliant SDS/MSDS.",
+      "Express air courier (DHL/FedEx) is optimal for 1 kg to 100 kg orders (3–5 days door-to-door), while Air Freight and Sea Freight (LCL/FCL via Tangier Med or Casablanca) optimize landed cost above 250 kg.",
+    ],
+    sections: [
+      {
+        heading: "Key Harmonized System (HS) Codes for Moroccan Botanical Exports",
+        body: [
+          "Confirming the exact 6- to 8-digit HS code with your customs broker before dispatch prevents port delays and ensures accurate duty calculation:",
+        ],
+        table: {
+          headers: ["Product Category", "Typical HS Code", "Standard Export Documents"],
+          rows: [
+            ["Cold-Pressed Argan & Prickly Pear Oils", "1515.90", "Invoice, Packing List, COA, MSDS, Origin/EUR.1"],
+            ["Moroccan Rhassoul / Lava Clay", "2508.40", "Invoice, Packing List, Heavy Metal & Micro COA, Origin"],
+            ["Damask Rose & Neroli Hydrosols", "3301.90", "Invoice, Packing List, COA, MSDS, Origin"],
+            ["Moroccan Essential Oils", "3301.29", "Invoice, Packing List, GC-MS, IFRA, MSDS, Origin"],
+            ["Finished Private Label Skincare", "3304.99", "Invoice, Packing List, COA, INCI Formula, Origin"],
+          ],
+        },
+      },
+      {
+        heading: "Choosing the Right Incoterm for Your Shipment",
+        body: [
+          "Moroccan Products Online quotes transparently across EXW (Marrakesh/Agadir), FOB (Casablanca / Tangier Med), CIF (destination port), and DAP / Door-to-Door Courier. Startups and spa chains generally prefer DAP Express Courier for speed and simplicity, while established distributors importing 500 kg+ select FOB or CIF.",
+        ],
+      },
+    ],
+    relatedProductSlugs: [
+      "organic-cosmetic-argan-oil-bulk",
+      "moroccan-rhassoul-clay-bulk",
+      ],
+  },
+  {
+    slug: "private-label-moroccan-skincare-launch-checklist",
+    title: "Launching a Private Label Moroccan Skincare Line: MOQs, Timeline & Packaging Strategy",
+    subtitle:
+      "Step-by-step blueprint from sample evaluation to market-ready EU/US compliant retail SKUs in 21–30 days.",
+    category: "Private Label OEM/ODM",
+    readTime: "6 min read",
+    publishedAt: "2026-06-15",
+    updatedAt: "2026-11-28",
+    author: "Moroccan Products Online Private Label Team",
+    image: "/assets/feature-sourcing.jpeg",
+    summary:
+      "Discover how emerging beauty founders and established spa groups launch profitable Moroccan skincare SKUs with low 100-unit MOQs, UV-protective glass packaging, and full technical dossiers.",
+    keyTakeaways: [
+      "Start with a 3-to-5 SKU hero assortment: 100% Organic Argan Oil, Prickly Pear Eye Serum, Damask Rose Mist, and Rhassoul Clay Mask.",
+      "Amber or frosted UV-blocking glass dramatically extends antioxidant shelf life compared to clear glass.",
+      "From approved label artwork, standard turnkey production takes 14 to 21 business days prior to international dispatch.",
+    ],
+    sections: [
+      {
+        heading: "The 5-Stage Private Label Production Workflow",
+        body: [
+          "1. Discovery & Evaluation Samples: Request our unbranded sample kit to test oil viscosity, natural scent profiles, clay texture, and packaging ergonomics.",
+          "2. Formulation & Packaging Lock: Select pure single-origin oils or custom botanical blends, pair with 15 ml–200 ml glass/PET vessels, and approve closures (pipettes, treatment pumps, fine-mist sprayers).",
+          "3. Compliance & Label Artwork: We provide exact bottle dielines and INCI ingredient lists so your labels meet EU 1223/2009, UKCP, or FDA MoCRA formatting.",
+          "4. ISO-Controlled Filling & QC: Batch filling, torque verification, lot-number coding, and final COA issuance.",
+          "5. Global Export Dispatch: Door-to-door air courier or consolidated freight direct to your fulfillment center or 3PL warehouse.",
+        ],
+      },
+    ],
+    relatedProductSlugs: [],
+  },
+];
+
+export const GUIDES: Guide[] = [...ORIGINAL_GUIDES, ...editorialGuides("en")];
+export function getGuides(locale: Locale = "en"): Guide[] { return [...ORIGINAL_GUIDES, ...editorialGuides(locale)]; }
+export function getGuideBySlug(slug: string, locale: Locale = "en"): Guide | undefined {
+  return getGuides(locale).find((g) => g.slug === slug);
+}

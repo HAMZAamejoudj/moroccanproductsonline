@@ -1,0 +1,19 @@
+# Full editorial design pass — Moroccan Products Online
+
+## Implemented
+- Site-wide warm ivory #F5EEE6, neutral deep aubergine #30242F, original red #A51C20, higher contrast. Existing Albert Sans and IBM Plex Sans Arabic font configuration retained; improved sizes, weight, line-height and spacing.
+- Wider editorial homepage hero, shorter localized headings, consistent header, larger original logo, keyboard menu closure, responsive mobile menu, cleaner footer, product cards and product specification layouts. Shared visual refinements apply to existing pages and all three locale layouts.
+- Existing native pointer-localized wheel carousel and scroll-progress control retained; all five catalog categories restored, concise localized category descriptions, independent artwork where appropriate. No unrelated SKU imagery used as product photography. Missing images are explicitly labeled rather than invented.
+- Botanical storytelling and accurate Marrakech-origin map preserved, visually retuned to the new palette; subtle reversible photo movement, reduced-motion support. Existing geography and market disclosure retained.
+- Eight new original short practical buyer guides in EN/FR/AR, added to the four original guides, so 12 articles are available in the existing guide architecture. New articles are practical drafts, not externally peer-reviewed research. Existing four detailed articles remain English, as do portions of older product and commercial content; translation completion remains an owner/editorial task.
+- Localized category labels, catalog search UI, improved Product Finder matching of localized application labels.
+- RFQ server route no longer reports success merely for writing a server log. It requires a configured HTTPS delivery webhook (`RFQ_WEBHOOK_URL`, optional `RFQ_WEBHOOK_TOKEN`); otherwise returns an honest 503. Form offers email and WhatsApp fallback. No webhook was configured or real RFQ sent during testing.
+- Removed unverified destination-count and certification claims from the homepage top strip/footer; other existing claims and certificate assets still require documentation verification.
+
+## Tests and limitations
+- TypeScript `tsc --noEmit --incremental false`: exit 0, using available installed declaration files. Tailwind CSS compiled for the component-preview harness.
+- `site-preview/browser-checks.json`: 19 desktop route views and five mobile views rendered from the modified React modules in Chromium; no reported page errors or horizontal document overflow in those checks, one H1 on tested routes, actual wheel interaction moved the carousel.
+- Screenshots in `site-preview/` use actual project components and compiled Tailwind CSS in an isolated preview harness. Next.js navigation, Lucide icons and font loading were substituted with preview shims; the preview uses local Lato/Noto Sans Arabic fallbacks, not exact production font rendering. No screenshots are a claim that a production Next.js server was running.
+- Full Next.js install/build/deployment could not be run: incomplete packages and unavailable dependency downloads. Run `npm ci`, `npm run typecheck`, `npm run build` and a full browser QA on the owner's machine. No production deployment performed.
+- Original product asset inventory contains only four photographs; the Argan bottle shows third-party branding and requires owner approval. Authentic images for other SKUs/categories are missing; no fake product photography added. Existing botanical illustrations are artistic illustrations, not actual product photos.
+- New articles and existing business claims (MOQ, certificates, specifications, supplier relationships and logistics) need editorial/owner verification before publication. Export map points illustrate potential markets, not proven shipment history. Existing SEO routes/metadata preserved; no live SEO ranking audit or full production crawl performed.

@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+/* Albert Sans (Latin) and IBM Plex Sans Arabic are self-hosted automatically via
+   next/font/google in src/app/[locale]/layout.tsx, which exposes them as the
+   --font-albert-sans / --font-ibm-plex-arabic CSS variables on <html>. */
+
+@theme inline {
+  /* Typography -------------------------------------------------------- */
+  --font-display: var(--font-albert-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-albert-sans), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-ibm-plex-arabic), var(--font-albert-sans), sans-serif;
+
+  /* Color system -------------------------------------------------------
+     Restrained, light, natural palette. The single "crimson" accent is
+     sampled from the existing MPO logo red and used sparingly for CTAs,
+     active nav states and key commercial links only. */
+  --color-crimson: #a51c20;
+  --color-crimson-dark: #841619;
+  --color-crimson-light: #c23236;
+  --color-gold: #626262; /* legacy token name kept for compatibility; now a neutral secondary-text tone */
+  --color-gold-light: #8a8a85; /* legacy token name kept for compatibility; now a muted warm-neutral tone */
+
+  /* Global background — #F5EEE6 is a mandatory, site-wide owner requirement.
+     --color-sand and --color-alabaster (previously two slightly different
+     off-white/white tones, which produced the "repetitive alternating
+     background" effect across sections) are both repointed to this single
+     value so every existing section/page using either token picks it up
+     automatically, with no per-file changes required. */
+  --color-background: #f5eee6;
+  --color-sand: #f5eee6;
+  --color-sand-deep: #eee3d5;
+  --color-alabaster: #f5eee6;
+
+  --color-obsidian: #242424;
+  --color-charcoal: #242424;
+  --color-stone-muted: #514b46;
+  --color-olive: #4a5d47;
+  --color-border-warm: #ddd3ca;
+
+  /* Deep editorial dark-zone surfaces — the red-brand adaptation of O&3's
+     dark forest-green sections (measured on the live site as rgb(44,58,47)
+     for the full-bleed page background and rgb(45,58,47) for card content
+     panels — effectively one consistent dark surface reused everywhere).
+     We do the same: one consistent deep burgundy reused for the homepage's
+     scroll-themed zone, the Global Reach section and the product-category
+     carousel cards. Never pure black. */
+  --color-burgundy-deep: #30242f;
+  --color-burgundy: #40313d;
+  --color-blush-accent: #f4aeb8; /* accessible light-red accent for headings/active states on dark surfaces */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-serif-display {
+    font-family: var(--font-arabic);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 2px;
+  }
+}
+
+.container-main {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.section-pad {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Fluid type scale (clamp). Bumped up per the O&3-inspired typography pass —
+   previous ranges read as noticeably smaller/more templated than the
+   reference's confident editorial scale. */
+.text-hero {
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  line-height: 1.05;
+}
+
+.text-page-heading {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.08;
+}
+
+.text-section-heading {
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  line-height: 1.12;
+}
+
+.text-subheading {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1.22;
+}
+
+/* Scroll-themed editorial zone: a wrapper toggles --zone-theme-dark on/off
+   (see ScrollThemeZone.tsx) via a class, and every themed surface inside
+   reads these CSS custom properties rather than hardcoding light/dark
+   colors directly — matching how O&3 itself does this (a single class flip
+   plus a CSS transition, confirmed by reading its live stylesheet: a
+   `body.bg--dark` rule with `transition: background-color .6s ease-in-out,
+   color .6s ease-in-out`), not a continuous scroll-interpolated animation. */
+.theme-zone {
+  --zone-bg: var(--color-background);
+  --zone-heading: var(--color-crimson);
+  --zone-text: var(--color-stone-muted);
+  --zone-panel-bg: #ffffff;
+  --zone-cta-bg: var(--color-crimson);
+  --zone-cta-text: #ffffff;
+  background-color: var(--zone-bg);
+  transition: background-color 0.6s ease-in-out;
+}
+
+.theme-zone--dark {
+  --zone-bg: var(--color-burgundy-deep);
+  --zone-heading: var(--color-blush-accent);
+  --zone-text: var(--color-background);
+  --zone-panel-bg: var(--color-background);
+  --zone-cta-bg: var(--color-blush-accent);
+  --zone-cta-text: var(--color-burgundy-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-zone {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Horizontal product-category carousel: native scroll, hidden scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Botanical editorial stage: native sticky + deterministic scroll progress.
+   Full-bleed, original transparent artwork, no layout updates per animation frame. */
+.botanical-story { --story-header: 0px; background: #f5eee6; position: relative; }
+.botanical-stage { position: sticky; top: var(--story-header); height: calc(100svh - var(--story-header)); min-height: 400px; overflow: hidden; isolation: isolate; background: #f5eee6; --story-intro: 1; --story-left: -112; --story-right: 112; --story-lowerLeft: -115; --story-lowerRight: 115; --story-art: 1; --story-message: 0; --story-droplet: 0; --story-close: 0; --story-map: 0; --story-pins: 0; }
+.botanical-story::after { content: ""; display: block; height: var(--story-distance, 200svh); margin-top: -80px; pointer-events: none; }
+.story-scene { position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding: 24px; pointer-events:none; z-index:3; }
+.story-scene > div { width:min(54%, 760px); font-size:clamp(2.2rem, 4.2vw, 4.5rem); line-height:1.08; font-weight:700; letter-spacing:-.025em; }
+.story-intro { color:#a51c20; opacity:var(--story-intro); transform:translateY(calc(var(--story-introY,0) * 1px)); }
+.story-message { color:#30242f; opacity:var(--story-message); transform:translateY(calc(var(--story-messageY,0) * 1px)); }
+.story-message > div { width:min(43%, 690px); font-size:clamp(2rem, 4vw, 4.25rem); }
+.story-overline { display:block; font-size:clamp(.8rem,1.1vw,1.05rem); line-height:1.4; text-transform:uppercase; letter-spacing:.12em; margin-bottom:20px; color:#a51c20; font-weight:500; }
+.story-art { position:absolute; pointer-events:none; z-index:1; width:clamp(280px, 34vw, 680px); opacity:var(--story-art); will-change:transform; }
+.story-art img { display:block; width:100%; height:auto; max-height:80svh; object-fit:contain; }
+.story-art-argan { left:-5%; top:-12%; transform:translateX(calc(var(--story-left)*1%)) rotate(-18deg); }
+.story-art-rose { right:-5%; top:-7%; transform:translateX(calc(var(--story-right)*1%)) rotate(15deg); }
+.story-art-cactus { left:-7%; bottom:-33%; width:clamp(240px,28vw,540px); transform:translateX(calc(var(--story-lowerLeft)*1%)) rotate(-14deg); }
+.story-art-argan-secondary { right:-9%; bottom:-37%; width:clamp(220px,29vw,550px); transform:translateX(calc(var(--story-lowerRight)*1%)) scaleX(-1) rotate(-30deg); }
+.story-droplet { position:absolute; z-index:2; left:50%; top:0; height:32%; transform:translateX(-50%); color:#a51c20; opacity:var(--story-droplet); pointer-events:none; }
+.story-droplet span { position:absolute; height:100%; width:1px; left:50%; background:repeating-linear-gradient(#a51c20 0 3px,transparent 3px 9px); opacity:.35; }
+.story-droplet svg { position:absolute; left:50%; top:calc(var(--story-dropY,0)*1%); transform:translateX(-50%); }
+.story-map { position:absolute; inset:8% 6%; width:88%; height:84%; z-index:2; pointer-events:none; }
+.story-map-land { opacity:var(--story-map); } .story-map-pins { opacity:var(--story-pins); }
+.story-close { opacity:var(--story-close); color:#a51c20; }
+.story-end { position:absolute; z-index:4; bottom:24px; inset-inline:0; text-align:center; }
+.story-cta { display:inline-flex; gap:10px; align-items:center; border-radius:999px; background:#a51c20; color:white; font-weight:600; padding:14px 24px; text-decoration:none; }
+.story-accessible { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.story-static-art { display:none; }
+@media (max-width:767px), (max-height:550px), (prefers-reduced-motion:reduce) {
+ .botanical-stage, .botanical-story::after { display:none; }
+ .botanical-story { padding:64px 20px 48px; text-align:center; }
+ .story-accessible { position:static; width:auto; height:auto; clip:auto; white-space:normal; overflow:visible; }
+ .story-accessible h2 { font-size:clamp(1.8rem,6vw,3rem); color:#a51c20; }
+ .story-accessible p { font-size:clamp(1.35rem,4vw,2rem); color:#30242f; margin-top:16px; }
+ .story-static-art { display:flex; align-items:center; justify-content:center; gap:2%; margin:28px auto; max-width:700px; }
+ .story-static-art img { width:31%; height:auto; max-height:260px; object-fit:contain; }
+ .story-end { position:static; }
+}
+
+/* Global reach: accurate local Natural Earth vector data, high contrast in
+   both theme states, no unreadable white-on-ivory labels. */
+.reach-map { color:#f5eee6; background:#30242f; border-radius:20px; padding:clamp(16px,3vw,40px); }
+.reach-map-legend { display:flex; flex-wrap:wrap; gap:12px 28px; font-size:14px; color:#f5eee6; }
+.reach-map-legend span { display:inline-flex; align-items:center; gap:8px; }
+.reach-map-legend i { display:inline-block; border-radius:50%; width:9px; height:9px; background:#e58e9b; }
+.reach-map-legend .reach-origin-dot { width:13px; height:13px; background:#a51c20; border:2px solid #f5eee6; }
+.reach-geography { display:block; width:100%; height:auto; overflow:visible; margin:12px auto; max-width:1300px; }
+.reach-marker { cursor:pointer; outline:none; }
+.reach-marker:focus-visible > circle:last-of-type { stroke:#242424; stroke-width:3; }
+.reach-route { opacity:.75; }
+.reach-route--active { opacity:1; }
+.reach-map--revealed .reach-route { animation:reach-route-enter .65s both; animation-delay:var(--route-delay,0ms); }
+.reach-map--revealed .reach-origin-ring { transform-box:fill-box; transform-origin:center; animation:reach-pulse 1.8s ease-out 1; }
+@keyframes reach-route-enter { from {opacity:0} to {opacity:.85} }
+@keyframes reach-pulse { 0% {transform:scale(.65);opacity:0} 35% {opacity:1} 100% {transform:scale(1);opacity:1} }
+.reach-map-details { display:flex; align-items:end; gap:24px; justify-content:space-between; border-top:1px solid #ffffff26; padding-top:22px; }
+.reach-map-details strong { display:block; color:#f4aeb8; font-size:clamp(18px,2vw,23px); }
+.reach-map-details p { font-size:15px; margin-top:4px; line-height:1.5; max-width:580px; }
+.reach-map-details label { display:grid; gap:5px; font-size:13px; min-width:180px; }
+.reach-map-details select { background:#f5eee6; color:#30242f; border-radius:8px; padding:10px; width:100%; }
+@media(max-width:600px) { .reach-map-details { display:grid; gap:16px; } .reach-map { padding:14px; border-radius:12px; } .reach-map-legend { font-size:12px; gap:8px 16px; } }
+@media (max-width:767px), (max-height:550px) {
+ .story-static-art { overflow:hidden; --mobile-p:var(--story-mobile-enter,1); }
+ .story-static-art img:first-child { transform:translateX(calc((1 - var(--mobile-p))*-75%)); }
+ .story-static-art img:last-child { transform:translateX(calc((1 - var(--mobile-p))*75%)); }
+}
+@media (prefers-reduced-motion:reduce) { .story-static-art img { transform:none !important; } }
+
+/* Unified editorial design pass. Ivory / neutral aubergine / original red. */
+@layer base {
+  body { font-size: 17px; line-height: 1.6; }
+  h1,h2,h3,h4 { letter-spacing: -0.025em; text-wrap: balance; }
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3 { letter-spacing:0; line-height:1.35; }
+  button,select { cursor:pointer; }
+  :where(input,select,textarea) { min-width:0; }
+  :where(main section[id]) { scroll-margin-top: 130px; }
+}
+:root { --editorial-paper:#f5eee6; --editorial-panel:#fffaf4; --editorial-ink:#28252b; --editorial-line:#d9d0c8; }
+.container-main {max-width: 1480px;}
+@media(min-width:1280px){.container-main {padding-inline: clamp(36px,4.4vw,74px);}}
+.text-hero {font-size:clamp(2.7rem,1.7rem + 3.5vw,4.7rem);line-height:1.06;letter-spacing:-.035em;}
+.text-page-heading {font-size:clamp(2.3rem,1.5rem + 2.6vw,3.8rem);line-height:1.12;}
+.text-section-heading {font-size:clamp(2.05rem,1.35rem + 2.4vw,3.35rem);line-height:1.14;}
+.section-pad {padding-block:clamp(3.5rem,6vw,6.5rem);}
+.site-header {background:#f5eee6;}
+.site-nav-row {max-width:1600px;}
+.site-header nav button,.site-header nav>a {font-size:15px; font-weight:600; padding-inline:10px;}
+.site-header nav {gap:0;}
+.site-logo {height:54px; max-width:180px;}
+.site-header nav [class*="shadow-lg"] {background:#fffaf4;border-radius:12px;box-shadow:0 12px 35px #30242f15;}
+.site-header nav [class*="shadow-lg"] a {font-size:15px;}
+@media(min-width:1280px) and (max-width:1420px){.site-header nav button,.site-header nav>a{padding-inline:6px;font-size:14px}.site-logo{max-width:145px}.site-nav-row{padding-inline:22px;gap:8px;}}
+@media(max-width:1279px){.site-nav-row{height:72px;}.site-logo{height:44px;max-width:155px;}}
+.footer-logo {background:#f5eee6;padding:8px 12px;border-radius:6px;}
+footer a {text-underline-offset:4px;} footer a:hover{text-decoration:underline;}
+/* A calmer editorial rhythm instead of repeated floating white boxes. */
+main :where(p.text-sm,li.text-sm) {font-size:15.5px;line-height:1.6;}
+main :where(p.text-base) {font-size:17px;line-height:1.65;}
+main :where(p.text-lg) {font-size:19px;line-height:1.6;}
+main :where(h2.text-xl,h3.text-xl) {font-size:1.45rem;line-height:1.28;}
+main :where(h3.text-lg) {font-size:1.25rem;line-height:1.35;}
+main :where(a.rounded-full,button.rounded-full) {font-size:15px;line-height:1.35;min-height:42px;}
+main :where([class*="bg-white"].rounded-2xl:not(form):not(button):not(a):not(.category-editorial-card)) {background-color:var(--editorial-panel);box-shadow:none;}
+main :where(.rounded-2xl,.rounded-3xl) {border-radius:14px;}
+main :where(.shadow-sm,.shadow-xs,.shadow-md) {box-shadow:none;}
+main :where(table) {font-size:15px;line-height:1.55;}
+main :where(input:not([type=checkbox]):not([type=radio]),textarea,select) {font-size:16px;}
+main :where(form label) {font-size:14px;letter-spacing:0;text-transform:none;}
+.home-hero h1 {max-width:17ch;font-size:clamp(2.7rem,1.4rem + 3.1vw,4.2rem);}
+.hero-photography {background:#e8dfd6;}
+.hero-photography img {object-position:center;}
+.category-editorial-card {min-height:418px;max-width:85vw;background:#30242f;border-radius:15px;}
+.category-editorial-image {height:220px;background:#e9dfd3;}
+.category-art {position:relative;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#e9dfd3;}
+.category-art img {width:72%;height:105%;object-fit:contain;transform:rotate(-9deg);transition:transform .5s ease;}
+.category-art span {position:absolute;bottom:9px;inset-inline-start:12px;padding:3px 8px;border-radius:4px;background:#fffaf4;color:#514b46;font-size:11px;}
+.category-editorial-card:hover .category-art img {transform:rotate(-9deg) scale(1.05);}
+.product-photo {background:#eee5dc;object-position:center;padding:5px;}
+.product-photo-pending {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:140px;width:100%;height:100%;padding:24px;background:#e9dfd3;color:#30242f;text-align:center;}
+.photo-pending-rule {width:42px;height:2px;background:#a51c20;}
+.product-photo-pending p {font-size:clamp(1.05rem,1.7vw,1.65rem);font-weight:600;line-height:1.24;max-width:22ch;text-wrap:balance;}
+.product-photo-pending small {font-size:12px;color:#514b46;}
+.editorial-product {border-bottom:1px solid var(--editorial-line);padding-bottom:20px;min-width:0;}
+.editorial-product > div:first-child {border-radius:12px;}
+.editorial-product > div:not(:first-child) {padding-inline:0;}
+.reach-map {border-radius:0;padding:clamp(10px,2vw,28px) 0;}
+.reach-map-details {padding-block:22px;}
+.reach-map-legend {font-size:15px;}
+.story-art img {filter:saturate(.62);}
+.story-scene > div {font-weight:600;letter-spacing:-.035em;}
+@media(max-width:767px){.home-hero h1{max-width:18ch}.category-editorial-image{height:190px}.category-editorial-card{min-height:375px}.section-pad{padding-block:3.25rem}.story-end{margin-top:16px}.reach-map-details label{min-width:0}}
+/* Lightweight reversible editorial reveal, content visible when JS is disabled. */
+[data-editorial-reveal] {transition:transform .65s cubic-bezier(.22,.61,.36,1);transform:translateY(var(--editorial-shift,0px));}
+@media(prefers-reduced-motion:reduce){[data-editorial-reveal]{transform:none!important;transition:none!important;}}
+
+/* Product experience — one editorial design across catalogue and detail pages. */
+.mpo-catalog-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.mpo-catalog-aside h2{font-size:1.35rem;margin:0 0 16px}.mpo-category-list{border-top:1px solid var(--color-border-warm)}.mpo-category-list button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:start;padding:15px 0;border-bottom:1px solid var(--color-border-warm);font-size:15px;cursor:pointer}.mpo-category-list button span{font-size:13px;color:var(--color-stone-muted)}.mpo-category-list button[aria-pressed=true]{color:var(--color-crimson);font-weight:700}.mpo-reset{font-size:14px;text-decoration:underline;margin-top:18px;cursor:pointer}.mpo-catalog-tools{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mpo-search{display:flex;gap:12px;align-items:center;flex:1 1 300px;padding:13px 17px;background:#fffcf8;border:1px solid var(--color-border-warm);border-radius:6px}.mpo-search input{width:100%;min-width:0;background:transparent;outline:0;font-size:16px}.mpo-sort{display:flex;gap:10px;align-items:center;font-size:14px}.mpo-sort select{padding:12px;background:#fffcf8;border:1px solid var(--color-border-warm);border-radius:6px;max-width:180px}.mpo-result-count{margin:20px 0;color:var(--color-stone-muted);font-size:15px}.mpo-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.mpo-catalog-card{display:flex;flex-direction:column;min-width:0;border-bottom:1px solid var(--color-border-warm);padding-bottom:22px}.mpo-card-photo{display:block;aspect-ratio:1.12;overflow:hidden;background:#ede5dc;border-radius:8px}.mpo-card-photo img{transition:transform .45s ease}.mpo-card-photo:hover img{transform:scale(1.035)}.mpo-card-content{padding:18px 0 0;display:flex;flex:1;flex-direction:column;gap:9px}.mpo-card-category{font-size:12px;color:var(--color-crimson);font-weight:600}.mpo-card-content h2{font-size:clamp(20px,1.55vw,25px);line-height:1.18;letter-spacing:-.025em;font-weight:650}.mpo-card-description{font-size:15px;line-height:1.55;color:var(--color-stone-muted)}.mpo-card-status{font-size:12px;color:var(--color-stone-muted);margin-top:4px}.mpo-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:auto;padding-top:14px;font-size:14px;font-weight:650}.mpo-card-actions a:first-child{display:inline-flex;align-items:center;gap:6px;color:var(--color-crimson)}.mpo-quote-link{border-bottom:1px solid var(--color-border-warm);padding:5px 0}.mpo-empty{padding:40px 0;font-size:18px}.mpo-product-visual{position:relative;height:100%;width:100%;overflow:hidden;background:#f2ebe3}.mpo-product-visual img{display:block;object-fit:contain;padding:12px;mix-blend-mode:multiply}.mpo-visual-credit{position:absolute;bottom:8px;inset-inline-start:10px;background:#fffaf4e8;padding:3px 7px;font-size:10px;color:#514b46;border-radius:3px}.mpo-visual-credit:empty{display:none}.mpo-product-placeholder{height:100%;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;gap:12px;background:#e9dfd4;color:#40313d}.mpo-placeholder-rule{width:32px;height:2px;background:var(--color-crimson)}.mpo-placeholder-name{font-size:clamp(18px,2vw,30px);font-weight:550;line-height:1.2;max-width:18ch}.mpo-product-placeholder small{font-size:12px;opacity:.85}.mpo-detail-hero{padding:40px 0 64px}.mpo-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:14px;color:var(--color-stone-muted);margin-bottom:30px}.mpo-breadcrumb a:hover{text-decoration:underline}.mpo-detail-grid{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:clamp(28px,5vw,88px)}.mpo-detail-photo{aspect-ratio:1.08;background:#eee5db;border-radius:10px;overflow:hidden}.mpo-detail-intro{min-width:0}.mpo-detail-category{font-size:14px;color:var(--color-crimson);font-weight:650;margin-bottom:15px;display:flex;gap:8px;flex-wrap:wrap}.mpo-detail-intro h1{font-size:clamp(36px,4.3vw,68px);line-height:1.03;font-weight:650;letter-spacing:-.035em;overflow-wrap:anywhere}.mpo-detail-summary{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--color-stone-muted);margin-top:22px}.mpo-detail-status{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--color-stone-muted);margin:22px 0}.mpo-detail-status span{width:8px;height:8px;border-radius:50%;background:var(--color-crimson);flex:none}.mpo-detail-key{border-top:1px solid var(--color-border-warm);margin-bottom:26px}.mpo-detail-key div,.mpo-spec-table div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr);gap:16px;border-bottom:1px solid var(--color-border-warm);padding:14px 0;align-items:start;font-size:15px}.mpo-detail-key dt,.mpo-spec-table dt{color:var(--color-stone-muted)}.mpo-detail-key dd,.mpo-spec-table dd{font-weight:550;overflow-wrap:anywhere}.mpo-detail-actions{display:flex;flex-wrap:wrap;gap:12px}.mpo-primary,.mpo-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-size:15px;font-weight:650;min-height:48px}.mpo-primary{background:var(--color-crimson);color:#fff}.mpo-primary:hover{background:var(--color-crimson-dark)}.mpo-secondary{border:1px solid var(--color-obsidian);color:var(--color-obsidian)}.mpo-detail-nav{border-block:1px solid var(--color-border-warm);background:var(--color-background)}.mpo-detail-nav nav{display:flex;gap:28px;overflow-x:auto;padding-block:17px;white-space:nowrap;font-size:15px;font-weight:600}.mpo-detail-nav a:hover{color:var(--color-crimson)}.mpo-detail-section{padding:clamp(36px,5vw,76px) 0;border-bottom:1px solid var(--color-border-warm);scroll-margin-top:130px}.mpo-two-columns{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(20px,5vw,80px)}.mpo-detail-section h2,.mpo-related-heading,.mpo-detail-cta h2{font-size:clamp(28px,3vw,46px);line-height:1.13;font-weight:650;letter-spacing:-.025em}.mpo-detail-section p{font-size:17px;color:var(--color-stone-muted);line-height:1.65}.mpo-detail-section p+p{margin-top:18px}.mpo-detail-section .mpo-lead{font-size:clamp(18px,1.6vw,23px);color:var(--color-obsidian)}.mpo-application-list{border-top:1px solid var(--color-border-warm)}.mpo-application-list div{display:flex;align-items:center;gap:22px;padding:15px 0;border-bottom:1px solid var(--color-border-warm)}.mpo-application-list span{color:var(--color-crimson);font-size:13px}.mpo-application-list h3{font-size:20px;font-weight:550}.mpo-spec-table{margin-top:18px}.mpo-spec-details{margin-top:15px;border-bottom:1px solid var(--color-border-warm);padding:10px 0 17px}.mpo-spec-details summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0}.mpo-spec-details p{margin-top:10px}.mpo-doc-list{padding:18px 0;list-style:disc;list-style-position:inside;color:var(--color-stone-muted);line-height:1.7}.mpo-inline-link{display:inline-flex;align-items:center;gap:10px;color:var(--color-crimson);font-weight:600;margin-top:16px}.mpo-detail-cta{background:var(--color-burgundy-deep);color:#fff;padding:55px 0}.mpo-detail-cta>div{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.mpo-related-heading{margin-bottom:28px}.mpo-related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.mpo-catalog-layout{grid-template-columns:200px minmax(0,1fr);gap:25px}.mpo-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mpo-related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.mpo-catalog-layout,.mpo-detail-grid,.mpo-two-columns{grid-template-columns:1fr}.mpo-catalog-aside h2{font-size:18px}.mpo-category-list{display:flex;overflow-x:auto;gap:9px;border:0;padding-bottom:8px}.mpo-category-list button{border:1px solid var(--color-border-warm);border-radius:999px;white-space:nowrap;width:auto;flex:none;padding:9px 14px;font-size:13px}.mpo-category-list button[aria-pressed=true]{background:var(--color-crimson);color:white}.mpo-category-list button[aria-pressed=true] span{color:white}.mpo-reset{margin-top:5px}.mpo-catalog-grid,.mpo-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.mpo-card-content h2{font-size:19px}.mpo-card-description{font-size:14px}.mpo-card-actions{font-size:13px;gap:7px}.mpo-detail-hero{padding:25px 0 40px}.mpo-detail-grid{gap:24px}.mpo-detail-intro h1{font-size:40px}.mpo-detail-section{scroll-margin-top:90px}.mpo-detail-nav nav{gap:18px;font-size:14px}.mpo-card-photo{aspect-ratio:1}.mpo-visual-credit{font-size:9px;inset-inline-start:3px;bottom:4px}.mpo-product-placeholder{padding:12px}.mpo-placeholder-name{font-size:18px}.mpo-product-placeholder small{font-size:11px}}
+@media(max-width:380px){.mpo-catalog-grid,.mpo-related-grid{grid-template-columns:1fr}.mpo-detail-intro h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.mpo-card-photo img{transition:none}.mpo-card-photo:hover img{transform:none}}
+
+.mpo-catalog-heading{font-size:clamp(36px,3.8vw,58px);line-height:1.06;letter-spacing:-.025em;max-width:24ch}.mpo-catalog-section{padding:clamp(26px,4vw,55px) 0 80px}
+.mpo-catalog-aside{min-width:0}.mpo-category-list{max-width:100%}.mpo-catalog-tools{min-width:0}.mpo-search{min-width:0}.mpo-sort{max-width:100%}.mpo-card-content{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.mpo-catalog-layout,.mpo-detail-grid,.mpo-two-columns{grid-template-columns:minmax(0,1fr)}.mpo-category-list{max-width:100%;width:100%}.mpo-catalog-tools .mpo-search{flex-basis:100%}.mpo-detail-photo{min-width:0}.mpo-detail-actions>a{max-width:100%;text-align:center}}
+
+/* Visible current Home link in both desktop and mobile navigation. */
+.site-header a[aria-current="page"] { color: var(--color-crimson); }
+
+/* Catalog/related grid cards: a bit bigger, and sized to match our square
+   product photos so there's no dead letterbox strip — using object-fit:cover
+   here cropped into baked-in title text on several supplier photos, so we
+   keep "contain" (nothing gets clipped) and close the gap by matching the
+   box ratio to the images instead. Credit pill dropped on the small card
+   thumbnail only — it still shows on the full product detail page. */
+.mpo-card-photo { aspect-ratio: 1; }
+.mpo-card-photo .mpo-product-visual { background: transparent; }
+.mpo-card-photo .mpo-product-visual img { object-fit: contain; padding: 2px; mix-blend-mode: normal; }
+.mpo-card-photo .mpo-visual-credit { display: none; }
+.mpo-catalog-grid { gap: 44px 28px; }
+
+/* Homepage category carousel cards: same fix — bigger image tile, no crop,
+   no letterbox, credit pill hidden (the full product detail page underneath
+   still shows it). */
+.category-editorial-image { height: auto; aspect-ratio: 1; }
+.category-editorial-image .mpo-product-visual { background: transparent; }
+.category-editorial-image .mpo-product-visual img { object-fit: contain; padding: 4px; mix-blend-mode: normal; }
+.category-editorial-image .mpo-visual-credit { display: none; }
+.category-editorial-image .category-art { aspect-ratio: 1; height: auto; }
+
+/* Benefits page category illustration: match the square product photos (no
+   stretch/crop into a wide fixed-height box). Credit pill stays visible here —
+   this is a content page, not a small thumbnail. */
+.mpo-benefits-card-image { height: auto; aspect-ratio: 1; }
+.mpo-benefits-card-image .mpo-product-visual { background: transparent; }
+.mpo-benefits-card-image .mpo-product-visual img { object-fit: contain; padding: 4px; mix-blend-mode: normal; }

@@ -1,0 +1,25 @@
+[
+  {
+    "path": "/ar/products/moroccan-blue-nila-powder",
+    "ok": true
+  },
+  {
+    "path": "/ar/products/moroccan-sidr-powder",
+    "ok": true
+  },
+  {
+    "path": "/products",
+    "mobile": true,
+    "ok": true
+  },
+  {
+    "path": "/products/moroccan-blue-nila-powder",
+    "mobile": true,
+    "ok": true
+  },
+  {
+    "path": "/ar/products/moroccan-sidr-powder",
+    "mobile": true,
+    "ok": true
+  }
+]

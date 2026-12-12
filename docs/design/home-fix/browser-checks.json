@@ -1,0 +1,56 @@
+[
+  {
+    "locale": "en",
+    "width": 1440,
+    "home_link": "pass",
+    "products": 22,
+    "home_sections": "pass",
+    "page_overflow": false,
+    "header_overflow": false
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "home_link": "pass",
+    "products": 22,
+    "home_sections": "pass",
+    "page_overflow": false,
+    "header_overflow": false
+  },
+  {
+    "locale": "fr",
+    "width": 1440,
+    "home_link": "pass",
+    "products": 22,
+    "home_sections": "pass",
+    "page_overflow": false,
+    "header_overflow": false
+  },
+  {
+    "locale": "fr",
+    "width": 390,
+    "home_link": "pass",
+    "products": 22,
+    "home_sections": "pass",
+    "page_overflow": false,
+    "header_overflow": false
+  },
+  {
+    "locale": "ar",
+    "width": 1440,
+    "home_link": "pass",
+    "products": 22,
+    "home_sections": "pass",
+    "page_overflow": false,
+    "header_overflow": false
+  },
+  {
+    "locale": "ar",
+    "width": 390,
+    "home_link": "pass",
+    "products": 22,
+    "home_sections": "pass",
+    "page_overflow": false,
+    "header_overflow": false
+  }
+]
