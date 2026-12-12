@@ -84,10 +84,10 @@ export function BotanicalStorytelling({ copy, heightVh = 320, isRtl = false, loc
     <section ref={wrapperRef} className="botanical-story" style={{ "--story-distance": `${Math.max(100, heightVh - 100)}svh` } as React.CSSProperties} dir={isRtl ? "rtl" : "ltr"}>
       {/* The visual scene is decorative; the same text is provided once as normal HTML below. */}
       <div ref={stageRef} className="botanical-stage" aria-hidden="true">
-        <div className="story-art story-art-argan"><img src={`${artPath}argan.webp`} alt="" width={600} height={800} draggable={false} /></div>
-        <div className="story-art story-art-rose"><img src={`${artPath}rose.webp`} alt="" width={700} height={800} draggable={false} /></div>
-        <div className="story-art story-art-cactus"><img src={`${artPath}prickly-pear.webp`} alt="" width={630} height={819} draggable={false} /></div>
-        <div className="story-art story-art-argan-secondary"><img src={`${artPath}argan.webp`} alt="" width={600} height={800} draggable={false} /></div>
+        <div className="story-art story-art-argan"><img src={`${artPath}argan.webp`} alt="Argan tree branch illustration" width={600} height={800} draggable={false} /></div>
+        <div className="story-art story-art-rose"><img src={`${artPath}rose.webp`} alt="Moroccan rose illustration" width={700} height={800} draggable={false} /></div>
+        <div className="story-art story-art-cactus"><img src={`${artPath}prickly-pear.webp`} alt="Prickly pear cactus illustration" width={630} height={819} draggable={false} /></div>
+        <div className="story-art story-art-argan-secondary"><img src={`${artPath}argan.webp`} alt="Argan tree branch illustration" width={600} height={800} draggable={false} /></div>
         <div className="story-scene story-intro"><div>{copy.introLine1}<br />{copy.introLine2}</div></div>
         <div className="story-droplet"><span /><svg width="30" height="42" viewBox="0 0 30 42"><path fill="currentColor" d="M15 1C12 12 1 22 1 28a14 14 0 0 0 28 0C29 22 18 12 15 1Z"/></svg></div>
         <div className="story-scene story-message"><div><span className="story-overline">{copy.exitLabel}</span>{copy.message}</div></div>
@@ -98,7 +98,7 @@ export function BotanicalStorytelling({ copy, heightVh = 320, isRtl = false, loc
         <div className="story-scene story-close"><div>{copy.exitLabel}</div></div>
       </div>
       <div className="story-accessible"><h2>{copy.introLine1} {copy.introLine2}</h2><p>{copy.message}</p></div>
-      <div className="story-static-art" aria-hidden="true"><img src={`${artPath}argan.webp`} alt=""/><img src={`${artPath}rose.webp`} alt=""/><img src={`${artPath}prickly-pear.webp`} alt=""/></div>
+      <div className="story-static-art" aria-hidden="true"><img src={`${artPath}argan.webp`} alt="Argan tree branch illustration"/><img src={`${artPath}rose.webp`} alt="Moroccan rose illustration"/><img src={`${artPath}prickly-pear.webp`} alt="Prickly pear cactus illustration"/></div>
       <div className="story-end"><Link href={localePath(locale, "/products")} className="story-cta">{copy.exitLabel} <span aria-hidden="true">↗</span></Link></div>
     </section>
   );

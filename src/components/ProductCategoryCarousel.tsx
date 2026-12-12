@@ -134,6 +134,7 @@ function CategoryCard({
       data-carousel-card
       href={localePath(locale, `/products?category=${slug}`)}
       draggable={false}
+      rel="nofollow"
       className="category-editorial-card group shrink-0 w-[280px] sm:w-[330px] lg:w-[340px] xl:w-[360px] overflow-hidden rounded-2xl flex flex-col"
     >
       <div className="category-editorial-image shrink-0 overflow-hidden pointer-events-none">

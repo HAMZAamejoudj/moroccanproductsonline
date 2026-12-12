@@ -17,7 +17,7 @@ export function Footer({ locale, dict }: FooterProps) {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href={localePath(locale, "/")} className="inline-block">
+            <Link href={localePath(locale, "/")} className="inline-block" aria-label={`Moroccan Products Online — ${dict.nav.home}`}>
               <img
                 src="/assets/logo-horizontal.webp"
                 alt="Moroccan Products Online"
@@ -46,6 +46,7 @@ export function Footer({ locale, dict }: FooterProps) {
                 <li key={cat.slug}>
                   <Link
                     href={localePath(locale, `/products?category=${cat.slug}`)}
+                    rel="nofollow"
                     className="hover:text-white transition-colors"
                   >
                     {categoryCopy(locale, cat.slug).name}

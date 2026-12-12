@@ -211,7 +211,7 @@ const en: Dictionary = {
     eyebrow: "Moroccan products for professional buyers",
     title: "Build your Moroccan product assortment.",
     subtitle:
-      "Explore 18 products across natural oils, hammam, traditional beauty, fragrance and selected foods. Prepare one buying list and request a tailored quotation.",
+      "Explore 18 products across natural oils, hammam, traditional beauty, fragrance and selected foods for a mixed-product wholesale order. Prepare one buying list and request a tailored quotation.",
     primaryCta: "Explore Products",
     secondaryCta: "Request a Quote",
     trustNote: "Product grades, quantities and documents confirmed by reference",

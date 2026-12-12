@@ -136,6 +136,7 @@ export function Header({ locale, dict }: HeaderProps) {
                     key={cat.slug}
                     href={localePath(locale, `/products?category=${cat.slug}`)}
                     onClick={close}
+                    rel="nofollow"
                     className="block text-sm text-[var(--color-charcoal)] hover:text-[var(--color-crimson)] py-1 transition-colors"
                   >
                     {categoryCopy(locale, cat.slug).name}
@@ -334,6 +335,7 @@ export function Header({ locale, dict }: HeaderProps) {
                   key={cat.slug}
                   href={localePath(locale, `/products?category=${cat.slug}`)}
                   onClick={close}
+                  rel="nofollow"
                   className="block py-2 text-sm text-[var(--color-charcoal)]"
                 >
                   {categoryCopy(locale, cat.slug).name}
