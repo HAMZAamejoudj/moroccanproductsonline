@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, MessageSquare, ShieldCheck, ChevronDown, X } from "lucide-react";
+import { CheckCircle2, ArrowRight, MessageSquare, ShieldCheck, ChevronDown, X, Check } from "lucide-react";
 import { COMPANY, localePath } from "@/lib/site";
 import type { Dictionary } from "@/lib/i18n";
 import { productCopy } from "@/data/product-copy";
@@ -245,24 +245,30 @@ export function RfqForm({
               <div className="max-h-72 overflow-y-auto divide-y divide-[var(--color-border-warm)]">
                 {selectable
                   .filter((p) => productCopy(p, locale).title.toLowerCase().includes(productQuery.toLowerCase()))
-                  .map((p) => (
-                    <label key={p.slug} className="flex items-center gap-3 py-2 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={Object.hasOwn(selection, p.slug)}
-                        onChange={(e) => {
-                          const checked = e.target.checked;
+                  .map((p) => {
+                    const isSelected = Object.hasOwn(selection, p.slug);
+                    return (
+                      <button
+                        key={p.slug}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => {
                           setSelection((prev) => {
                             const next = { ...prev };
-                            if (checked) next[p.slug] = "";
-                            else delete next[p.slug];
+                            if (isSelected) delete next[p.slug];
+                            else next[p.slug] = "";
                             return next;
                           });
                         }}
-                      />
-                      <span>{productCopy(p, locale).title}</span>
-                    </label>
-                  ))}
+                        className={`flex w-full items-center justify-between gap-3 py-2.5 px-2 text-sm text-start rounded-lg transition-colors ${
+                          isSelected ? "bg-[var(--color-crimson)]/10 text-[var(--color-crimson)] font-medium" : "hover:bg-[var(--color-sand)]"
+                        }`}
+                      >
+                        <span>{productCopy(p, locale).title}</span>
+                        {isSelected && <Check className="h-4 w-4 shrink-0" />}
+                      </button>
+                    );
+                  })}
                 {!selectable.some((p) => productCopy(p, locale).title.toLowerCase().includes(productQuery.toLowerCase())) && (
                   <p className="py-2 text-xs text-[var(--color-stone-muted)]">{ui.noResults}</p>
                 )}
